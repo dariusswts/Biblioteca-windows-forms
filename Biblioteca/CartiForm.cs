@@ -25,13 +25,12 @@ namespace Biblioteca
 
         private void CartiForm_Load(object sender, EventArgs e)
         {
-            IncarcaFisier();
+            
         }
 
         private void IncarcaFisier()
         {
             StreamReader streamreader = new StreamReader("Carti.txt");
-
             streamreader.ReadLine();
             string linie;
 
@@ -42,13 +41,16 @@ namespace Biblioteca
                     lista.Add(new Carte(linie));
                 }
             }
+            streamreader.Close();
 
-            
+
         }
         
 
         private void btnAfiseaza_Click(object sender, EventArgs e)
         {
+
+            IncarcaFisier();
             lstCarti.Items.Clear();
 
             int disponibile = 0;
@@ -65,6 +67,21 @@ namespace Biblioteca
 
             lblStare.Text = lista.Count + " carti, " +
                             disponibile + " disponibile";
+        }
+
+        private void textBox1_TextChanged(object sender, EventArgs e)
+        {
+            
+        }
+
+        private void lstCarti_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (lstCarti.SelectedIndex != -1)
+            {
+                int poz = lstCarti.SelectedIndex;
+                txtDetalii.Text = lista[poz].Descriere();
+            }
+
         }
     }
 }

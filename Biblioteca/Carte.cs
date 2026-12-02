@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -53,6 +54,29 @@ namespace Biblioteca
             disponibila = bool.Parse(v[5]);
             cititor = v[6];
         }
+
+        public string Descriere()
+        {
+            string text ="Titlu: " + titlu + " \n";
+            text=text+"Autor: "+autor + " \n";
+            text = text + "Pagini: " + pagini + " \n";
+            text = text + "Pret: " + pret + "lei \n";
+            text=text  + "Exemplare: "+exemplare + " \n";
+            text = text + "Valoare totala: " + ValoareTotala() + " lei \n";
+            if (disponibila == true)
+            {
+                text = " \n"+ text + "Disponibila: Da";
+            }
+            else
+            {
+                text = text + "Disponibila: Nu" + "\n";
+                text = text + "Cititor: " + cititor + "\n";
+            }
+            return text;
+        }
+
+
+
     }
 }
 
